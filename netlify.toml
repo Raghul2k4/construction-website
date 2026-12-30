@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Long-lived cache for heavy static media (re-deploy busts by content path for hashed assets)
+[[headers]]
+  for = "/hero-construction.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/frames-desktop/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/poster-*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
